@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulsePoints — Global Rewards Demo</title>
+<style>
+:root{--bg:#07121c;--panel:#102330;--panel2:#173747;--green:#35d6a0;--muted:#9bb5c2;--white:#f3fbff;--line:#254655;--gold:#f3c96b;--cyan:#65d9ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
+.app{display:flex;min-height:100vh}.sidebar{width:240px;padding:25px 17px;background:#091923;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px;margin:4px 10px 5px;display:flex;align-items:center;gap:9px}.logo-mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--cyan));display:inline-grid;place-items:center;color:#06202a;font-size:17px;font-weight:950;box-shadow:0 5px 18px #35d6a033}.logo span{color:var(--green)}.tag{font-size:11px;color:var(--muted);margin:0 10px 28px}
+.nav button{width:100%;text-align:left;background:transparent;color:#b8cec1;margin:4px 0;padding:12px}.nav button.active,.nav button:hover{background:var(--panel2);color:white}.nav small{display:block;color:var(--muted);font-size:10px;margin:22px 10px 7px}
+.main{margin-left:240px;width:calc(100% - 240px);padding:28px 34px 60px;max-width:1400px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.top h1{font-size:25px;margin:0}.top p{margin:5px 0 0;color:var(--muted)}
+.demo{background:#302816;color:var(--gold);border:1px solid #69562d;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px}
+.feature-icon{font-size:24px;margin-bottom:10px}.intro-grid{margin:0 0 14px}.intro-grid .card{padding:16px}.intro-grid b{display:block;font-size:13px;margin-bottom:6px}.stat-label{font-size:12px;color:var(--muted)}.stat{font-size:27px;font-weight:850;margin:9px 0 3px}.sub{font-size:11px;color:var(--muted)}
+.hero{background:radial-gradient(circle at 88% 15%,#1d5960 0,transparent 32%),linear-gradient(120deg,#123b3b,#102330 68%);border:1px solid #2b6146;border-radius:22px;padding:27px;margin-bottom:17px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.hero h2{font-size:27px;margin:0 0 9px}.hero p{color:#bdd7c8;max-width:580px;line-height:1.55;margin:0 0 18px}.primary{background:var(--green);color:#062015}.secondary{background:#1b3c2d;color:#eafff1;border:1px solid #35664d}.ghost{background:transparent;color:#c5d9cc;border:1px solid var(--line)}
+.hero-art{font-size:68px;min-width:100px;text-align:center}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 13px}.section-head h3{margin:0;font-size:17px}
+.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.task{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.task .emoji{font-size:25px}.task h4{margin:12px 0 5px}.task p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}.reward{color:var(--green);font-weight:800;font-size:13px;margin:13px 0}
+.task button{width:100%}.pill{font-size:10px;color:#c1d8cb;border:1px solid var(--line);padding:5px 8px;border-radius:99px}
+.page{display:none}.page.active{display:block}.list{display:grid;gap:10px}.rowitem{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.rowitem p{margin:4px 0 0;color:var(--muted);font-size:12px}.amount{color:var(--green);font-weight:800}
+.notice{background:#172719;border:1px solid #52633b;color:#e8e8b5;padding:13px 15px;border-radius:13px;font-size:12px;line-height:1.5;margin-top:17px}
+input{background:#091a13;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;width:100%;margin:8px 0 13px}
+footer{color:#789486;font-size:11px;margin-top:35px}
+@media(max-width:850px){.sidebar{width:75px;padding:18px 9px}.logo{font-size:0;margin:5px;text-align:center}.logo:first-letter{font-size:24px}.tag,.nav small,.nav .txt{display:none}.nav button{text-align:center;font-size:18px;padding:12px 5px}.main{margin-left:75px;width:calc(100% - 75px);padding:20px 16px}.grid{grid-template-columns:repeat(2,1fr)}.tasks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sidebar{position:fixed;inset:auto 0 0 0;width:100%;height:66px;padding:6px 8px;background:#091923;border-right:0;border-top:1px solid var(--line);z-index:20}.logo,.tag,.nav small{display:none}.nav{display:flex;justify-content:space-around;gap:3px}.nav button{width:auto;flex:1;margin:0;padding:9px 3px;font-size:17px}.nav .txt{display:block;font-size:9px;margin-top:3px}.main{margin:0;width:100%;padding:18px 13px 88px}.hero{padding:20px}.hero h2{font-size:22px}.hero-art{font-size:45px;min-width:55px}.tasks{grid-template-columns:1fr}.top h1{font-size:21px}.grid{gap:9px}.card{padding:14px}.stat{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">R</span><span>Pulse<span>Points</span></span></div><div class="tag">GLOBAL REWARDS · INTERACTIVE DEMO</div>
+  <nav class="nav">
+    <button class="active" data-page="home">⌂ <span class="txt">Overview</span></button>
+    <button data-page="videos">▶ <span class="txt">Video tasks</span></button>
+    <button data-page="surveys">▤ <span class="txt">Surveys</span></button>
+    <button data-page="wallet">◈ <span class="txt">Points wallet</span></button>
+    <button data-page="referrals">♧ <span class="txt">Referrals</span></button>
+    <small>MANAGEMENT</small>
+    <button data-page="admin">⚙ <span class="txt">Demo admin</span></button>
+  </nav>
+</aside>
+<main class="main">
+  <div class="top"><div><h1 id="pageTitle">Welcome to PulsePoints</h1><p>Explore activities, track progress, and discover the PulsePoints concept.</p></div><span class="demo">● GLOBAL DEMO</span></div>
+
+  <section id="home" class="page active">
+    <div class="hero"><div><h2>Small tasks. Clear progress. One simple place.</h2><p>Explore sample videos, surveys and digital activities. Track your demo points and see how a rewards platform could work.</p><button class="primary" onclick="showPage('videos')">Explore tasks →</button></div><div class="hero-art">🎬</div></div>
+    <div class="grid">
+      <div class="card"><div class="stat-label">Demo points balance</div><div class="stat" id="balanceHome">0 pts</div><div class="sub">Simulated points only</div></div>
+      <div class="card"><div class="stat-label">Tasks completed</div><div class="stat" id="completedHome">0</div><div class="sub">In this browser session</div></div>
+      <div class="card"><div class="stat-label">Available tasks</div><div class="stat">4</div><div class="sub">Sample activities</div></div>
+      <div class="card"><div class="stat-label">Cash value</div><div class="stat">—</div><div class="sub">No cash value in demo</div></div>
+    </div>
+    <div class="section-head"><h3>Featured activities</h3><span class="pill">Sample tasks</span></div>
+    <div class="tasks">
+      <div class="task"><div class="emoji">🎥</div><h4>Watch sponsor preview</h4><p>View a sample sponsored-content card.</p><div class="reward">+20 demo points</div><button class="secondary" onclick="completeTask('video1',20)">Try demo task</button></div>
+      <div class="task"><div class="emoji">📝</div><h4>Quick feedback survey</h4><p>Answer a sample product-feedback question.</p><div class="reward">+30 demo points</div><button class="secondary" onclick="showPage('surveys')">Open survey</button></div>
+      <div class="task"><div class="emoji">📱</div><h4>App experience checklist</h4><p>Explore a mock app-testing task.</p><div class="reward">+25 demo points</div><button class="secondary" onclick="completeTask('app1',25)">Try demo task</button></div>
+    </div>
+    <div class="notice"><b>Prototype notice:</b> This website is a demonstration only. Points are simulated and cannot be exchanged, withdrawn, or redeemed. No real ads are served and no sponsor activity is tracked.</div>
+  </section>
+
+  <section id="videos" class="page">
+    <div class="hero"><div><h2>Video activities</h2><p>Example sponsor-content placements. Real rewarded inventory must come from a provider that expressly permits the intended reward and traffic model.</p></div><div class="hero-art">▶️</div></div>
+    <div class="tasks">
+      <div class="task"><div class="emoji">🎬</div><h4>Brand introduction</h4><p>Sample preview task. No external ad is loaded.</p><div class="reward">+20 demo points</div><button class="primary" onclick="completeTask('video1',20)">Complete sample</button></div>
+      <div class="task"><div class="emoji">🌱</div><h4>Eco product story</h4><p>Sample content card for a future sponsor campaign.</p><div class="reward">+15 demo points</div><button class="primary" onclick="completeTask('video2',15)">Complete sample</button></div>
+    </div>
+  </section>
+
+  <section id="surveys" class="page">
+    <div class="hero"><div><h2>Sample surveys</h2><p>Try a mock feedback activity to test the completion and points flow.</p></div><div class="hero-art">📝</div></div>
+    <div class="card"><span class="pill">DEMO SURVEY · 1 QUESTION</span><h3>Which feature would you use most?</h3><p class="sub">This answer is not sent to a company or advertiser.</p>
+      <label><input type="radio" name="survey" value="Video tasks" style="width:auto;margin-right:8px"> Video tasks</label><br>
+      <label><input type="radio" name="survey" value="Surveys" style="width:auto;margin-right:8px"> Surveys</label><br>
+      <label><input type="radio" name="survey" value="App testing" style="width:auto;margin-right:8px"> App testing</label><br><br>
+      <button class="primary" onclick="submitSurvey()">Submit sample answer · +30 pts</button>
+    </div>
+  </section>
+
+  <section id="wallet" class="page">
+    <div class="hero"><div><h2>Your points wallet</h2><p>Review simulated points earned from sample tasks.</p></div><div class="hero-art">◈</div></div>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card"><div class="stat-label">Available demo points</div><div class="stat" id="balanceWallet">0 pts</div><div class="sub">Not redeemable for cash</div></div>
+      <div class="card"><div class="stat-label">Cash withdrawal</div><div class="stat">Disabled</div><div class="sub">No payment integration</div></div>
+    </div>
+    <div class="section-head"><h3>Activity history</h3></div><div class="list" id="history"><div class="rowitem"><div>No activity yet<p>Complete a sample task to see it here.</p></div><span class="pill">—</span></div></div>
+    <div class="notice">A real cash-reward service needs verified sponsor revenue, provider approval, clear reward terms, fraud controls, privacy safeguards, and an appropriately authorized payout operator.</div>
+  </section>
+
+  <section id="referrals" class="page">
+    <div class="hero"><div><h2>Invite friends</h2><p>Referral feature preview. No real invitations or referral bonuses are issued in this demo.</p></div><div class="hero-art">♧</div></div>
+    <div class="card"><h3>Your demo referral code</h3><div class="stat">RH-DEMO-01</div><button class="secondary" onclick="navigator.clipboard?.writeText('RH-DEMO-01').then(()=>alert('Demo code copied'))">Copy demo code</button></div>
+  </section>
+
+  <section id="admin" class="page">
+    <div class="hero"><div><h2>Admin overview</h2><p>Local prototype metrics. These are not connected to a server or real users.</p></div><div class="hero-art">⚙️</div></div>
+    <div class="grid">
+      <div class="card"><div class="stat-label">Demo task completions</div><div class="stat" id="adminCompleted">0</div></div>
+      <div class="card"><div class="stat-label">Demo points issued</div><div class="stat" id="adminPoints">0</div></div>
+      <div class="card"><div class="stat-label">Real users</div><div class="stat">0</div></div>
+      <div class="card"><div class="stat-label">Real payouts</div><div class="stat">0</div></div>
+    </div>
+    <div class="section-head"><h3>Prototype controls</h3></div>
+    <div class="card"><p class="sub">Reset the local demo counters and task history on this device.</p><button class="ghost" onclick="resetDemo()">Reset demo data</button></div>
+    <div class="notice">This is not a secure administrator console. A production admin area must use server-side authentication, role permissions, audit logs, and protected data access.</div>
+  </section>
+  <footer>PulsePoints · Global rewards concept · Demo only · No real advertising, earnings, or payments.</footer>
+</main>
+</div>
+<script>
+let points=0,completed=0,done=new Set(),history=[];
+const titles={home:'Welcome to PulsePoints',videos:'Video activities',surveys:'Sample surveys',wallet:'Points wallet',referrals:'Referrals',admin:'Demo admin'};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function completeTask(id,value){if(done.has(id)){alert('You already completed this demo task.');return}done.add(id);points+=value;completed++;history.unshift({name:id.startsWith('video')?'Sample video activity':'App experience checklist',value});update();alert('Demo task completed. '+value+' simulated points added. No cash has been earned.')}
+function submitSurvey(){if(done.has('survey1')){alert('Sample survey already completed.');return}if(!document.querySelector('input[name="survey"]:checked')){alert('Please select a sample answer first.');return}done.add('survey1');points+=30;completed++;history.unshift({name:'Sample feedback survey',value:30});update();alert('Sample answer recorded in this page only. 30 demo points added.')}
+function update(){['balanceHome','balanceWallet'].forEach(id=>document.getElementById(id).textContent=points.toLocaleString()+' pts');document.getElementById('completedHome').textContent=completed;document.getElementById('adminCompleted').textContent=completed;document.getElementById('adminPoints').textContent=points;document.getElementById('history').innerHTML=history.length?history.map(x=>`<div class="rowitem"><div>${x.name}<p>Demo task completed</p></div><span class="amount">+${x.value} pts</span></div>`).join(''):'<div class="rowitem"><div>No activity yet<p>Complete a sample task to see it here.</p></div><span class="pill">—</span></div>'}
+function resetDemo(){if(confirm('Reset all demo points and activity?')){points=0;completed=0;done.clear();history=[];update()}}
+</script>
+</body></html>
