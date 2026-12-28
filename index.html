@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulsePoints — Global Rewards Demo</title>
+<style>
+:root{
+  --bg:#09111a;--panel:#12202e;--panel2:#1b3246;--accent:#38bdf8;--accent2:#34d399;
+  --muted:#9ab0c4;--white:#f4f9ff;--line:#253b52;--warn:#fbbf24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:10px 14px;font-weight:700}
+.wrap{display:flex;min-height:100vh}
+.side{width:236px;background:#0c1722;border-right:1px solid var(--line);padding:22px 14px;position:fixed;inset:0 auto 0 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;padding:0 8px 6px}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:grid;place-items:center;color:#061824;font-weight:950}
+.sub-tag{font-size:11px;color:var(--muted);padding:0 8px 20px}
+.nav button{width:100%;text-align:left;background:transparent;color:#c3d6e8;padding:11px 12px;margin:3px 0}
+.nav button.active,.nav button:hover{background:var(--panel2);color:#fff}
+.main{margin-left:236px;width:calc(100% - 236px);padding:26px 30px 56px;max-width:1280px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.head h1{margin:0;font-size:24px}
+.head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.badge{background:#2a2210;color:var(--warn);border:1px solid #6b541c;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800}
+.hero{background:linear-gradient(125deg,#123247,#12202e 70%);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px}
+.hero h2{margin:0 0 8px;font-size:25px}
+.hero p{margin:0 0 16px;color:#cfe0ef;max-width:560px}
+.hero-ico{font-size:56px}
+.btn-p{background:var(--accent2);color:#062018}
+.btn-s{background:var(--panel2);color:#fff;border:1px solid #355878}
+.btn-g{background:transparent;color:#c3d6e8;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.k{font-size:12px;color:var(--muted)}
+.v{font-size:25px;font-weight:850;margin:6px 0 2px}
+.h{font-size:11px;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pts{color:var(--accent2);font-weight:800;margin:12px 0}
+.page{display:none}.page.active{display:block}
+.note{margin-top:18px;background:#1d2417;border:1px solid #596939;color:#e7e9b9;padding:12px 14px;border-radius:12px;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px}
+.row small{display:block;color:var(--muted)}
+.pill{font-size:11px;border:1px solid var(--line);padding:4px 9px;border-radius:99px;color:#bdd2e6}
+footer{margin-top:34px;color:var(--muted);font-size:11px}
+@media(max-width:860px){
+  .side{width:68px;padding:16px 8px}.brand span:last-child,.sub-tag,.lbl{display:none}
+  .nav button{text-align:center;font-size:17px}.main{margin-left:68px;width:calc(100% - 68px);padding:18px 14px}
+  .stats{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="brand"><span class="mark">P</span><span>PulsePoints</span></div>
+    <div class="sub-tag">DEMO · NO CASH VALUE</div>
+    <nav class="nav">
+      <button class="active" data-p="home">⌂ <span class="lbl">Dashboard</span></button>
+      <button data-p="missions">✓ <span class="lbl">Missions</span></button>
+      <button data-p="wallet">◈ <span class="lbl">Wallet</span></button>
+      <button data-p="settings">⚙ <span class="lbl">Demo controls</span></button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <div>
+        <h1 id="title">Dashboard</h1>
+        <p>Interactive prototype for testing points UI, history, and local reset.</p>
+      </div>
+      <span class="badge">[x]  PROTOTYPE</span>
+    </div>
+
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <h2>Test your rewards flow.</h2>
+          <p>Complete sample missions to preview balance updates and activity logs. Points are simulated only and cannot be redeemed.</p>
+          <button class="btn-p" onclick="go('missions')">Open missions →</button>
+        </div>
+        <div class="hero-ico">⚡</div>
+      </div>
+
+      <div class="stats">
+        <div class="card"><div class="k">Demo balance</div><div class="v" id="balA">0 pts</div><div class="h">Saved locally</div></div>
+        <div class="card"><div class="k">Completed</div><div class="v" id="cnt">0</div><div class="h">Sample tasks</div></div>
+        <div class="card"><div class="k">Cash payout</div><div class="v">Off</div><div class="h">Disabled in demo</div></div>
+        <div class="card"><div class="k">Backend</div><div class="v">None</div><div class="h">Static hosting</div></div>
+      </div>
+
+      <div class="note"><b>Notice:</b> Demonstration only. No real advertising, earnings, sponsor tracking, or payments are active.</div>
+    </section>
+
+    <section id="missions" class="page">
+      <div class="grid3">
+        <div class="card">
+          <div></div>
+          <h3>Product preview</h3>
+          <p class="h">Mock sponsor card check.</p>
+          <div class="pts">+20 demo pts</div>
+          <button class="btn-s" style="width:100%" onclick="claim('m1','Product preview',20)">Mark complete</button>
+        </div>
+        <div class="card">
+          <div></div>
+          <h3>UX feedback</h3>
+          <p class="h">Simulated 1-step check.</p>
+          <div class="pts">+35 demo pts</div>
+          <button class="btn-s" style="width:100%" onclick="claim('m2','UX feedback',35)">Mark complete</button>
+        </div>
+        <div class="card">
+          <div>🧪</div>
+          <h3>Bug report check</h3>
+          <p class="h">Sample QA checklist item.</p>
+          <div class="pts">+25 demo pts</div>
+          <button class="btn-s" style="width:100%" onclick="claim('m3','Bug report check',25)">Mark complete</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="wallet" class="page">
+      <div class="card" style="margin-bottom:16px">
+        <div class="k">Simulated wallet balance</div>
+        <div class="v" id="balB">0 pts</div>
+        <div class="h">Not withdrawable</div>
+      </div>
+      <div id="log"></div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="card">
+        <h3>Local demo state</h3>
+        <p class="h">Clears points and activity saved in this browser.</p><br>
+        <button class="btn-g" onclick="resetState()">Reset demo data</button>
+      </div>
+    </section>
+
+    <footer>PulsePoints Demo · Static HTML for GitHub + Vercel</footer>
+  </main>
+</div>
+
+<script>
+const KEY='pulsepoints_demo_v1';
+const titles={home:'Dashboard',missions:'Missions',wallet:'Wallet',settings:'Demo controls'};
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{pts:0,done:[],log:[]};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function go(p){
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===p));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));
+  document.getElementById('title').textContent=titles[p];
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.p)));
+function claim(id,name,val){
+  if(state.done.includes(id)){alert('Already completed in this demo.');return}
+  state.done.push(id);state.pts+=val;state.log.unshift({name,val});save();
+  alert('Added '+val+' simulated demo points.');
+}
+function resetState(){
+  if(confirm('Reset demo points and logs?')){state={pts:0,done:[],log:[]};save()}
+}
+function render(){
+  document.getElementById('balA').textContent=state.pts+' pts';
+  document.getElementById('balB').textContent=state.pts+' pts';
+  document.getElementById('cnt').textContent=state.done.length;
+  document.getElementById('log').innerHTML=state.log.length
+    ?state.log.map(x=>`<div class="row"><div>${x.name}<small>Demo activity</small></div><span class="pill">+${x.val} pts</span></div>`).join('')
+    :'<div class="row"><div>No activity yet<small>Complete a mission to test.</small></div><span class="pill">—</span></div>';
+}
+render();
+</script>
+</body>
+</html>
+
