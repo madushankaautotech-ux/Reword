@@ -32,6 +32,20 @@ footer{color:#789486;font-size:11px;margin-top:35px}
 </style>
 </head>
 <body>
+<div id="accountPanel" style="display:none;position:fixed;inset:0;background:#02090dcc;z-index:50;place-items:center;padding:18px">
+  <div class="card" style="width:min(100%,420px);box-shadow:0 20px 70px #0009">
+    <div class="logo" style="margin:0 0 14px"><span class="logo-mark">P</span><span>Pulse<span>Points</span></span></div>
+    <h2 style="margin:0 0 8px">Demo profile</h2>
+    <p class="sub" style="line-height:1.6">Choose a nickname to personalize this demo on this device. This is not a real account and does not create secure login credentials.</p>
+    <label for="nicknameInput">Nickname</label>
+    <input id="nicknameInput" maxlength="24" autocomplete="nickname" placeholder="Enter a nickname">
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="primary" onclick="saveDemoProfile()">Continue</button>
+      <button class="ghost" onclick="closeAccount()">Cancel</button>
+    </div>
+    <div class="notice">Do not enter your real password, email, phone number, or other private information. Demo profile only.</div>
+  </div>
+</div>
 <div class="app">
 <aside class="sidebar">
   <div class="logo"><span class="logo-mark">R</span><span>Pulse<span>Points</span></span></div><div class="tag">GLOBAL REWARDS · INTERACTIVE DEMO</div>
@@ -46,7 +60,7 @@ footer{color:#789486;font-size:11px;margin-top:35px}
   </nav>
 </aside>
 <main class="main">
-  <div class="top"><div><h1 id="pageTitle">Welcome to PulsePoints</h1><p>Explore activities, track progress, and discover the PulsePoints concept.</p></div><span class="demo">● GLOBAL DEMO</span></div>
+  <div class="top"><div><h1 id="pageTitle">Welcome to PulsePoints</h1><p id="welcomeLine">Explore activities, track progress, and discover the PulsePoints concept.</p></div><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><span class="demo">● GLOBAL DEMO</span><button class="secondary" id="accountButton" onclick="toggleAccount()">Demo sign in</button></div></div>
 
   <section id="home" class="page active">
     <div class="hero"><div><h2>Small tasks. Clear progress. One simple place.</h2><p>Explore sample videos, surveys and digital activities. Track your demo points and see how a rewards platform could work.</p><button class="primary" onclick="showPage('videos')">Explore tasks →</button></div><div class="hero-art">🎬</div></div>
@@ -115,6 +129,25 @@ footer{color:#789486;font-size:11px;margin-top:35px}
 </div>
 <script>
 let points=0,completed=0,done=new Set(),history=[];
+let demoNickname = '';
+try { demoNickname = localStorage.getItem('pulsepoints_demo_nickname') || ''; } catch(e) {}
+function openAccount(){document.getElementById('nicknameInput').value=demoNickname;document.getElementById('accountPanel').style.display='grid'}
+function closeAccount(){document.getElementById('accountPanel').style.display='none'}
+function saveDemoProfile(){
+  const value=document.getElementById('nicknameInput').value.trim();
+  if(!value){alert('Please enter a nickname.');return}
+  if(value.length>24){alert('Please use 24 characters or fewer.');return}
+  demoNickname=value;
+  try{localStorage.setItem('pulsepoints_demo_nickname',demoNickname)}catch(e){}
+  updateAccountUI();closeAccount();
+}
+function updateAccountUI(){
+  document.getElementById('accountButton').textContent=demoNickname?'Hi, '+demoNickname+' · Sign out':'Demo sign in';
+  document.getElementById('welcomeLine').textContent=demoNickname?'Welcome, '+demoNickname+'. Your demo profile is active on this device.':'Explore activities, track progress, and discover the PulsePoints concept.';
+}
+function toggleAccount(){if(demoNickname){if(confirm('Sign out of this demo profile on this device?')){demoNickname='';try{localStorage.removeItem('pulsepoints_demo_nickname')}catch(e){}updateAccountUI()}}else{openAccount()}}
+document.getElementById('accountButton').onclick=toggleAccount;
+updateAccountUI();
 const titles={home:'Welcome to PulsePoints',videos:'Video activities',surveys:'Sample surveys',wallet:'Points wallet',referrals:'Referrals',admin:'Demo admin'};
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
