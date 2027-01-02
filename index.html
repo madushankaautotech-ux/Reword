@@ -85,10 +85,13 @@ body{background:linear-gradient(145deg,#f7f8ff 0%,#eef1fb 55%,#f8f4ff 100%);colo
 <footer class="bottom-note">PulsePoints · Learning prototype · No real advertising, earnings or payments.</footer></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-
+/* ============================================================
+   >>>>>>> PUBLISHABLE KEY එක විතරක් මෙතන දාන්න <<<<<<<
+   SUPABASE_URL එක දැනටමත් දාලා තියෙන්නේ.
+   ============================================================ */
 const SUPABASE_URL = 'https://iatjrkjnevvBLLsjqxcr.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_R2plZa5Zp0A_pxU6YoPavg_NfihQ7ey';
-
+/* ============================================================ */
 const ready = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_PUBLISHABLE_KEY.includes('PASTE_');
 const db = ready ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
 let user=null, demoDone=new Set(), demoCount=0;
@@ -100,29 +103,36 @@ function refreshAccount(){const b=document.getElementById('accountButton');b.tex
 async function register(){if(!ready){say('Add your Project URL and Publishable key first.');return}const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value,name=document.getElementById('displayName').value.trim()||'Member';if(!email||password.length<8){say('Enter a valid email and password with at least 8 characters.');return}say('Creating account…');const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){say(error.message);return}if(data.session){user=data.user;refreshAccount();closeAuth()}else say('Registration submitted. Check your email if confirmation is enabled, then sign in.')}
 async function login(){if(!ready){say('Add your Project URL and Publishable key first.');return}const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;if(!email||!password){say('Enter your email and password.');return}say('Signing in…');const {data,error}=await db.auth.signInWithPassword({email,password});if(error){say(error.message);return}user=data.user;refreshAccount();closeAuth()}
 async function toggleAccount(){if(user&&db){const {error}=await db.auth.signOut();if(error){alert(error.message);return}user=null;refreshAccount()}else openAuth()}
+function setBalancesText(text){
+  const w=document.getElementById('walletBalance');
+  const h=document.getElementById('homeBalance');
+  if(w)w.textContent=text;
+  if(h)h.textContent=text;
+}
+function setWalletMessage(msg){
+  const el=document.getElementById('walletMessage');
+  if(el)el.textContent=msg;
+}
 async function loadWallet(){
   if(!db||!user){
-    document.getElementById('walletBalance').textContent='—';
-    document.getElementById('homeBalance').textContent='—';
+    setBalancesText('—');
     document.getElementById('history').innerHTML='<div class="muted-box">Sign in to load your points history.</div>';
-    document.getElementById('walletMessage').textContent='Sign in with your account to view database points.';
+    setWalletMessage('Sign in with your account to view database points.');
     return;
   }
-  document.getElementById('walletMessage').textContent='Loading your account data…';
+  setWalletMessage('Loading your account data…');
   try{
     const [p,h]=await Promise.all([
       db.from('profiles').select('points_balance').eq('id',user.id).maybeSingle(),
       db.from('points_history').select('points,activity,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(30)
     ]);
     if(p.error){
-      document.getElementById('walletBalance').textContent='Error';
-      document.getElementById('homeBalance').textContent='Error';
-      document.getElementById('walletMessage').textContent='Profile read error: '+p.error.message;
+      setBalancesText('Error');
+      setWalletMessage('Profile read error: '+p.error.message);
       return;
     }
     const balance=p.data?.points_balance??0;
-    document.getElementById('walletBalance').textContent=Number(balance).toLocaleString()+' pts';
-    document.getElementById('homeBalance').textContent=Number(balance).toLocaleString()+' pts';
+    setBalancesText(Number(balance).toLocaleString()+' pts');
     if(h.error){
       document.getElementById('history').innerHTML='<div class="muted-box">History could not be loaded: '+escapeHtml(h.error.message)+'</div>';
     }else if(!h.data?.length){
@@ -130,15 +140,14 @@ async function loadWallet(){
     }else{
       document.getElementById('history').innerHTML=h.data.map(x=>`<div class="item"><div><strong>${escapeHtml(x.activity||'Activity')}</strong><p>${new Date(x.created_at).toLocaleString()}</p></div><span class="positive">${Number(x.points)>0?'+':''}${Number(x.points)} pts</span></div>`).join('');
     }
-    document.getElementById('walletMessage').textContent='Database information refreshed.';
+    setWalletMessage('Database information refreshed.');
   }catch(err){
-    document.getElementById('walletBalance').textContent='Error';
-    document.getElementById('homeBalance').textContent='Error';
-    document.getElementById('walletMessage').textContent='Load failed: '+(err?.message||String(err));
+    setBalancesText('Error');
+    setWalletMessage('Load failed: '+(err?.message||String(err)));
   }
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function tryDemo(id,points,btn){
+async function tryDemo(id,points,btn){
   if(demoDone.has(id))return;
   demoDone.add(id);
   demoCount++;
@@ -152,6 +161,20 @@ function tryDemo(id,points,btn){
     btn.style.color='#137333';
     btn.style.borderColor='#ceead6';
   }
+  if(!db||!user)return;
+  const {data:newBalance,error}=await db.rpc('claim_demo_points',{
+    p_task_id:id,
+    p_activity:'Demo task: '+id,
+    p_points:points
+  });
+  if(error){
+    setWalletMessage('RPC error: '+error.message);
+    return;
+  }
+  if(typeof newBalance==='number'){
+    setBalancesText(newBalance.toLocaleString()+' pts');
+  }
+  await loadWallet();
 }
 function submitSurvey(){
   const checked=document.querySelector('input[name="surveyChoice"]:checked');
