@@ -74,13 +74,13 @@ body{background:linear-gradient(145deg,#f7f8ff 0%,#eef1fb 55%,#f8f4ff 100%);colo
 <button class="active" data-page="home"><span class="ico">⌂</span><span class="txt">Overview</span></button><button data-page="videos"><span class="ico">▶</span><span class="txt">Video tasks</span></button><button data-page="surveys"><span class="ico">▤</span><span class="txt">Surveys</span></button><button data-page="daily"><span class="ico">☀</span><span class="txt">Daily challenges</span></button><button data-page="wallet"><span class="ico">◈</span><span class="txt">Wallet</span></button><button data-page="referrals"><span class="ico">♧</span><span class="txt">Referrals</span></button></nav></aside>
 <main class="main"><header class="top"><div><h1 id="pageTitle">Welcome to PulsePoints</h1><p id="welcomeLine">Small activities, clear progress, all in one place.</p></div><div class="top-actions"><span class="status">● LEARNING DEMO</span><button id="accountButton" class="btn-secondary" onclick="toggleAccount()">Sign in / Register</button></div></header>
 <section id="home" class="page active"><div class="hero"><div><h2>Make every task count.</h2><p>Explore sample videos, answer a practice survey and try daily challenges. Your wallet shows database points separately from local demo activity.</p><button class="btn-primary" onclick="showPage('daily')">Explore challenges →</button></div><div class="hero-art">⚡</div></div>
-<div class="grid"><div class="card"><div class="label">Database points balance</div><div class="value" id="homeBalance">—</div><div class="sub">Read from your Supabase profile</div></div><div class="card"><div class="label">Demo tasks tried</div><div class="value" id="homeCompleted">0</div><div class="sub">This browser session</div></div><div class="card"><div class="label">Available activities</div><div class="value">6</div><div class="sub">Sample activities</div></div><div class="card"><div class="label">Cash value</div><div class="value">—</div><div class="sub">No cash value in demo</div></div></div>
+<div class="grid"><div class="card"><div class="label">Database points balance</div><div class="value" id="homeBalance">—</div><div class="sub">Read from your Supabase profile</div></div><div class="card"><div class="label">Demo tasks tried</div><div class="value" id="homeCompleted">0</div><div class="sub">Saved for this account on this device</div></div><div class="card"><div class="label">Available activities</div><div class="value">6</div><div class="sub">Sample activities</div></div><div class="card"><div class="label">Cash value</div><div class="value">—</div><div class="sub">No cash value in demo</div></div></div>
 <div class="section-head"><h3>Pick up where you left off</h3><span class="chip">TRY A DEMO</span></div><div class="tasks"><article class="task"><div class="task-icon">🎬</div><h3>Video preview</h3><p>Open a sample video-task description and test the interface.</p><div class="reward">Practice reward: 20 demo pts</div><button class="btn-secondary" onclick="showPage('videos')">View video tasks</button></article><article class="task"><div class="task-icon">📝</div><h3>Quick survey</h3><p>Answer a fictional product-feedback question.</p><div class="reward">Practice reward: 30 demo pts</div><button class="btn-secondary" onclick="showPage('surveys')">Open survey</button></article><article class="task"><div class="task-icon">🌞</div><h3>Daily check-in</h3><p>Try a daily challenge card. No real points are credited.</p><div class="reward">Practice reward: 10 demo pts</div><button class="btn-secondary" onclick="showPage('daily')">View challenge</button></article></div>
-<div class="notice">Demo activity is stored only in this page session. It does not change your Supabase points balance.</div></section>
-<section id="videos" class="page"><div class="page-hero"><div><h2>Video tasks</h2><p>Sample video activities for testing the interface.</p></div><div class="hero-art">🎥</div></div><div class="tasks"><article class="task"><div class="task-icon">📺</div><h3>Brand story preview</h3><p>Practice opening a sponsor-preview task. No advertiser is connected.</p><div class="reward">+20 demo pts</div><button class="btn-secondary" onclick="tryDemo('brand-video',20,this)">Try sample task</button></article><article class="task"><div class="task-icon">🎧</div><h3>Audio product teaser</h3><p>Review a fictional audio-product task description.</p><div class="reward">+15 demo pts</div><button class="btn-secondary" onclick="tryDemo('audio-video',15,this)">Try sample task</button></article></div><div class="notice">These are mock tasks, not paid advertisements. Do not click or interact with real ads expecting points.</div></section>
-<section id="surveys" class="page"><div class="page-hero"><div><h2>Surveys</h2><p>Practice survey flow with a fictional question.</p></div><div class="hero-art">📝</div></div><div class="card"><span class="chip">SAMPLE SURVEY · NOT SENT</span><h3>Which feature would you explore first?</h3><p class="sub">Your answer stays in this browser session and is not sent to a company.</p><label><input class="radio" type="radio" name="surveyChoice" value="Video tasks">Video tasks</label><br><label><input class="radio" type="radio" name="surveyChoice" value="Daily challenges">Daily challenges</label><br><label><input class="radio" type="radio" name="surveyChoice" value="Wallet">Wallet</label><br><br><button class="btn-primary" onclick="submitSurvey()">Submit sample answer</button><p id="surveyMessage" class="sub" aria-live="polite"></p></div></section>
-<section id="daily" class="page"><div class="page-hero"><div><h2>Daily challenges</h2><p>Small practice activities to explore the rewards experience.</p></div><div class="hero-art">🌞</div></div><div class="tasks"><article class="task"><div class="task-icon">👋</div><h3>Daily hello</h3><p>Open the app and try the daily check-in interaction.</p><div class="reward">+10 demo pts</div><button class="btn-secondary" onclick="tryDemo('daily-hello',10,this)">Complete demo</button></article><article class="task"><div class="task-icon">🧭</div><h3>Explore the hub</h3><p>Visit two sections and learn where the main features live.</p><div class="reward">+10 demo pts</div><button class="btn-secondary" onclick="tryDemo('explore-hub',10,this)">Complete demo</button></article><article class="task"><div class="task-icon">🔐</div><h3>Account safety check</h3><p>Review the reminder to keep your login credentials private.</p><div class="reward">+5 demo pts</div><button class="btn-secondary" onclick="tryDemo('safety-check',5,this)">Complete demo</button></article></div><div class="notice">Daily challenges are demonstration-only and reset when the page session ends.</div></section>
-<section id="wallet" class="page"><div class="page-hero"><div><h2>Your wallet</h2><p>Database balance and activity history from your signed-in account.</p></div><button class="btn-secondary" onclick="loadWallet()">Refresh</button></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><div class="label">Supabase points balance</div><div class="value" id="walletBalance">—</div><div class="sub">Read-only in this prototype</div></div><div class="card"><div class="label">Account status</div><div class="value" id="walletStatus" style="font-size:18px">Not signed in</div><div class="sub">Supabase authentication</div></div></div><div class="section-head"><h3>Points history</h3></div><div id="history" class="list"><div class="muted-box">Sign in to load your points history.</div></div><div id="walletMessage" class="sub" style="margin-top:10px" aria-live="polite"></div><div class="notice">This page only reads your balance and history. It cannot award, edit or withdraw points. Reward credits require a separate verified, server-side process.</div></section>
+<div class="notice">Completed task states are saved locally per account; points are credited via Supabase RPC.</div></section>
+<section id="videos" class="page"><div class="page-hero"><div><h2>Video tasks</h2><p>Sample video activities for testing the interface.</p></div><div class="hero-art">🎥</div></div><div class="tasks"><article class="task"><div class="task-icon">📺</div><h3>Brand story preview</h3><p>Practice opening a sponsor-preview task. No advertiser is connected.</p><div class="reward">+20 demo pts</div><button class="btn-secondary" data-task-id="brand-video" data-points="20" onclick="tryDemo('brand-video',20,this)">Try sample task</button></article><article class="task"><div class="task-icon">🎧</div><h3>Audio product teaser</h3><p>Review a fictional audio-product task description.</p><div class="reward">+15 demo pts</div><button class="btn-secondary" data-task-id="audio-video" data-points="15" onclick="tryDemo('audio-video',15,this)">Try sample task</button></article></div><div class="notice">These are mock tasks, not paid advertisements. Do not click or interact with real ads expecting points.</div></section>
+<section id="surveys" class="page"><div class="page-hero"><div><h2>Surveys</h2><p>Practice survey flow with a fictional question.</p></div><div class="hero-art">📝</div></div><div class="card"><span class="chip">SAMPLE SURVEY · RPC ENABLED</span><h3>Which feature would you explore first?</h3><p class="sub">Submitting records your choice and credits +30 pts via RPC when signed in.</p><label><input class="radio" type="radio" name="surveyChoice" value="Video tasks">Video tasks</label><br><label><input class="radio" type="radio" name="surveyChoice" value="Daily challenges">Daily challenges</label><br><label><input class="radio" type="radio" name="surveyChoice" value="Wallet">Wallet</label><br><br><button id="surveySubmitBtn" class="btn-primary" onclick="submitSurvey()">Submit sample answer</button><p id="surveyMessage" class="sub" aria-live="polite"></p></div></section>
+<section id="daily" class="page"><div class="page-hero"><div><h2>Daily challenges</h2><p>Small practice activities to explore the rewards experience.</p></div><div class="hero-art">🌞</div></div><div class="tasks"><article class="task"><div class="task-icon">👋</div><h3>Daily hello</h3><p>Open the app and try the daily check-in interaction.</p><div class="reward">+10 demo pts</div><button class="btn-secondary" data-task-id="daily-hello" data-points="10" onclick="tryDemo('daily-hello',10,this)">Complete demo</button></article><article class="task"><div class="task-icon">🧭</div><h3>Explore the hub</h3><p>Visit two sections and learn where the main features live.</p><div class="reward">+10 demo pts</div><button class="btn-secondary" data-task-id="explore-hub" data-points="10" onclick="tryDemo('explore-hub',10,this)">Complete demo</button></article><article class="task"><div class="task-icon">🔐</div><h3>Account safety check</h3><p>Review the reminder to keep your login credentials private.</p><div class="reward">+5 demo pts</div><button class="btn-secondary" data-task-id="safety-check" data-points="5" onclick="tryDemo('safety-check',5,this)">Complete demo</button></article></div><div class="notice">Daily challenges are demonstration-only; duplicate claims are guarded server-side.</div></section>
+<section id="wallet" class="page"><div class="page-hero"><div><h2>Your wallet</h2><p>Database balance and activity history from your signed-in account.</p></div><button class="btn-secondary" onclick="loadWallet()">Refresh</button></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><div class="label">Supabase points balance</div><div class="value" id="walletBalance">—</div><div class="sub">Updated via RPC</div></div><div class="card"><div class="label">Account status</div><div class="value" id="walletStatus" style="font-size:18px">Not signed in</div><div class="sub">Supabase authentication</div></div></div><div class="section-head"><h3>Points history</h3></div><div id="history" class="list"><div class="muted-box">Sign in to load your points history.</div></div><div id="walletMessage" class="sub" style="margin-top:10px" aria-live="polite"></div><div class="notice">Balance reads from profiles and credits through claim_demo_points RPC.</div></section>
 <section id="referrals" class="page"><div class="page-hero"><div><h2>Referrals</h2><p>Preview of a future invitation feature.</p></div><div class="hero-art">♧</div></div><div class="card"><h3>Demo referral code</h3><div class="value">PP-DEMO-01</div><button class="btn-secondary" onclick="copyReferral()">Copy demo code</button><p class="sub" id="copyMessage">No real invitations or bonuses are issued.</p></div></section>
 <footer class="bottom-note">PulsePoints · Learning prototype · No real advertising, earnings or payments.</footer></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -96,10 +96,87 @@ const ready = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PAS
 const db = ready ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
 let user=null, demoDone=new Set(), demoCount=0;
 const titles={home:'Welcome to PulsePoints',videos:'Video tasks',surveys:'Surveys',daily:'Daily challenges',wallet:'Your wallet',referrals:'Referrals'};
+
+function storageKeyForUser(u){return 'pulsepoints_done_'+(u?.id||'guest')}
+function loadCompletedState(u){
+  demoDone=new Set();
+  demoCount=0;
+  try{
+    const raw=localStorage.getItem(storageKeyForUser(u));
+    const arr=raw?JSON.parse(raw):[];
+    if(Array.isArray(arr))arr.forEach(id=>demoDone.add(id));
+  }catch(_e){}
+  demoCount=demoDone.size;
+  applyCompletedUI();
+}
+function saveCompletedState(u){
+  try{localStorage.setItem(storageKeyForUser(u),JSON.stringify([...demoDone]))}catch(_e){}
+}
+function styleCompletedButton(btn,label){
+  if(!btn)return;
+  btn.textContent=label;
+  btn.disabled=true;
+  btn.style.opacity='0.75';
+  btn.style.cursor='default';
+  btn.style.background='#e6f4ea';
+  btn.style.color='#137333';
+  btn.style.borderColor='#ceead6';
+}
+function resetTaskButtons(){
+  document.querySelectorAll('button[data-task-id]').forEach(btn=>{
+    const pts=btn.dataset.points||'0';
+    const id=btn.dataset.taskId;
+    btn.textContent=id.startsWith('daily-')?'Complete demo':'Try sample task';
+    btn.disabled=false;
+    btn.style.opacity='';
+    btn.style.cursor='';
+    btn.style.background='';
+    btn.style.color='';
+    btn.style.borderColor='';
+    btn.dataset.defaultLabel=btn.textContent;
+    btn.dataset.ptsLabel='+'+pts+' demo pts';
+  });
+  const surveyBtn=document.getElementById('surveySubmitBtn');
+  if(surveyBtn){
+    surveyBtn.textContent='Submit sample answer';
+    surveyBtn.disabled=false;
+    surveyBtn.style.opacity='';
+    surveyBtn.style.cursor='';
+    surveyBtn.style.background='';
+    surveyBtn.style.color='';
+    surveyBtn.style.borderColor='';
+  }
+}
+function applyCompletedUI(){
+  resetTaskButtons();
+  document.querySelectorAll('button[data-task-id]').forEach(btn=>{
+    const id=btn.dataset.taskId;
+    const pts=btn.dataset.points||'0';
+    if(demoDone.has(id))styleCompletedButton(btn,'✓ Completed (+'+pts+' demo pts)');
+  });
+  if(demoDone.has('sample-survey')){
+    const surveyBtn=document.getElementById('surveySubmitBtn');
+    styleCompletedButton(surveyBtn,'✓ Completed');
+    const msg=document.getElementById('surveyMessage');
+    if(msg&&!msg.textContent)msg.textContent='✓ Sample answer recorded for this account.';
+  }
+  const countEl=document.getElementById('homeCompleted');
+  if(countEl)countEl.textContent=demoCount;
+}
+
 function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];if(id==='wallet')loadWallet();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>showPage(x.dataset.page)));
 function openAuth(){document.getElementById('authOverlay').style.display='grid';document.getElementById('authMessage').textContent=ready?'':'Supabase URL or Publishable key is missing in the settings section.'}function closeAuth(){document.getElementById('authOverlay').style.display='none'}function say(s){document.getElementById('authMessage').textContent=s}
-function refreshAccount(){const b=document.getElementById('accountButton');b.textContent=user?'Sign out':'Sign in / Register';document.getElementById('welcomeLine').textContent=user?'Signed in as '+(user.user_metadata?.display_name||user.email):'Small activities, clear progress, all in one place.';document.getElementById('walletStatus').textContent=user?'Signed in':'Not signed in';document.getElementById('homeBalance').textContent=user?'Loading…':'—';if(user)loadWallet();else{document.getElementById('walletBalance').textContent='—';document.getElementById('history').innerHTML='<div class="muted-box">Sign in to load your points history.</div>'}}
+function refreshAccount(){
+  loadCompletedState(user);
+  const b=document.getElementById('accountButton');
+  b.textContent=user?'Sign out':'Sign in / Register';
+  document.getElementById('welcomeLine').textContent=user?'Signed in as '+(user.user_metadata?.display_name||user.email):'Small activities, clear progress, all in one place.';
+  document.getElementById('walletStatus').textContent=user?'Signed in':'Not signed in';
+  document.getElementById('homeBalance').textContent=user?'Loading…':'—';
+  if(user)loadWallet();
+  else{setBalancesText('—');document.getElementById('history').innerHTML='<div class="muted-box">Sign in to load your points history.</div>'}
+}
 async function register(){if(!ready){say('Add your Project URL and Publishable key first.');return}const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value,name=document.getElementById('displayName').value.trim()||'Member';if(!email||password.length<8){say('Enter a valid email and password with at least 8 characters.');return}say('Creating account…');const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){say(error.message);return}if(data.session){user=data.user;refreshAccount();closeAuth()}else say('Registration submitted. Check your email if confirmation is enabled, then sign in.')}
 async function login(){if(!ready){say('Add your Project URL and Publishable key first.');return}const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;if(!email||!password){say('Enter your email and password.');return}say('Signing in…');const {data,error}=await db.auth.signInWithPassword({email,password});if(error){say(error.message);return}user=data.user;refreshAccount();closeAuth()}
 async function toggleAccount(){if(user&&db){const {error}=await db.auth.signOut();if(error){alert(error.message);return}user=null;refreshAccount()}else openAuth()}
@@ -147,28 +224,23 @@ async function loadWallet(){
   }
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function tryDemo(id,points,btn){
-  if(demoDone.has(id))return;
-  demoDone.add(id);
-  demoCount++;
-  document.getElementById('homeCompleted').textContent=demoCount;
-  if(btn){
-    btn.textContent='✓ Completed (+'+points+' demo pts)';
-    btn.disabled=true;
-    btn.style.opacity='0.75';
-    btn.style.cursor='default';
-    btn.style.background='#e6f4ea';
-    btn.style.color='#137333';
-    btn.style.borderColor='#ceead6';
-  }
+async function claimTaskRpc(taskId,activity,points,btn,msgEl){
   if(!db||!user)return;
   const {data:newBalance,error}=await db.rpc('claim_demo_points',{
-    p_task_id:id,
-    p_activity:'Demo task: '+id,
+    p_task_id:taskId,
+    p_activity:activity,
     p_points:points
   });
   if(error){
+    const msg=(error.message||'').toLowerCase();
+    if(msg.includes('already claimed')){
+      styleCompletedButton(btn,'Already claimed');
+      if(msgEl)msgEl.textContent='Already claimed recently for this account.';
+      await loadWallet();
+      return;
+    }
     setWalletMessage('RPC error: '+error.message);
+    if(msgEl)msgEl.textContent='Could not credit points: '+error.message;
     return;
   }
   if(typeof newBalance==='number'){
@@ -176,24 +248,31 @@ async function tryDemo(id,points,btn){
   }
   await loadWallet();
 }
-function submitSurvey(){
+async function tryDemo(id,points,btn){
+  if(demoDone.has(id))return;
+  demoDone.add(id);
+  demoCount=demoDone.size;
+  saveCompletedState(user);
+  document.getElementById('homeCompleted').textContent=demoCount;
+  styleCompletedButton(btn,'✓ Completed (+'+points+' demo pts)');
+  await claimTaskRpc(id,'Demo task: '+id,points,btn,null);
+}
+async function submitSurvey(){
   const checked=document.querySelector('input[name="surveyChoice"]:checked');
+  const msgEl=document.getElementById('surveyMessage');
   if(!checked){
-    document.getElementById('surveyMessage').textContent='Choose one sample answer first.';
+    msgEl.textContent='Choose one sample answer first.';
     return;
   }
   if(demoDone.has('sample-survey'))return;
   demoDone.add('sample-survey');
-  demoCount++;
+  demoCount=demoDone.size;
+  saveCompletedState(user);
   document.getElementById('homeCompleted').textContent=demoCount;
-  document.getElementById('surveyMessage').textContent='✓ Sample answer recorded (+30 demo pts in this session only).';
-  const btn=document.querySelector('#surveys button.btn-primary');
-  if(btn){
-    btn.textContent='✓ Completed';
-    btn.disabled=true;
-    btn.style.opacity='0.75';
-    btn.style.cursor='default';
-  }
+  const btn=document.getElementById('surveySubmitBtn');
+  styleCompletedButton(btn,'✓ Completed');
+  msgEl.textContent='✓ Sample answer recorded (+30 pts).';
+  await claimTaskRpc('sample-survey','Survey: '+checked.value,30,btn,msgEl);
 }
 function copyReferral(){if(navigator.clipboard?.writeText){navigator.clipboard.writeText('PP-DEMO-01').then(()=>document.getElementById('copyMessage').textContent='Demo code copied.').catch(()=>document.getElementById('copyMessage').textContent='Copy is not available in this browser.')}else document.getElementById('copyMessage').textContent='Copy is not available in this browser.'}
 if(ready){db.auth.getSession().then(({data})=>{user=data.session?.user||null;refreshAccount()});db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;refreshAccount()})}else refreshAccount();
