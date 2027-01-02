@@ -91,7 +91,7 @@ body{background:linear-gradient(145deg,#f7f8ff 0%,#eef1fb 55%,#f8f4ff 100%);colo
    Use your existing Project URL and Publishable key.
    Never paste a secret key or service_role key into this file.
    ============================================================ */
-const SUPABASE_URL = 'https://iatjrkjnevvbllsjqxcr.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://iatjrkjnevvbllsjqxcr.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_R2plZa5Zp0A_pxU6YoPavg_NfihQ7ey';
 /* ================= END SUPABASE SETTINGS ==================== */
 const ready = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_PUBLISHABLE_KEY.includes('PASTE_');
