@@ -1,194 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PulsePoints — Global Rewards Demo</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<title>PulsePoints — Rewards & Challenges</title>
 <style>
-:root{--bg:#07121c;--panel:#102330;--panel2:#173747;--green:#35d6a0;--muted:#9bb5c2;--white:#f3fbff;--line:#254655;--gold:#f3c96b;--cyan:#65d9ed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
-.app{display:flex;min-height:100vh}.sidebar{width:240px;padding:25px 17px;background:#091923;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px;margin:4px 10px 5px;display:flex;align-items:center;gap:9px}.logo-mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--cyan));display:inline-grid;place-items:center;color:#06202a;font-size:17px;font-weight:950;box-shadow:0 5px 18px #35d6a033}.logo span{color:var(--green)}.tag{font-size:11px;color:var(--muted);margin:0 10px 28px}
-.nav button{width:100%;text-align:left;background:transparent;color:#b8cec1;margin:4px 0;padding:12px}.nav button.active,.nav button:hover{background:var(--panel2);color:white}.nav small{display:block;color:var(--muted);font-size:10px;margin:22px 10px 7px}
-.main{margin-left:240px;width:calc(100% - 240px);padding:28px 34px 60px;max-width:1400px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.top h1{font-size:25px;margin:0}.top p{margin:5px 0 0;color:var(--muted)}
-.demo{background:#302816;color:var(--gold);border:1px solid #69562d;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:.5px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px}
-.feature-icon{font-size:24px;margin-bottom:10px}.intro-grid{margin:0 0 14px}.intro-grid .card{padding:16px}.intro-grid b{display:block;font-size:13px;margin-bottom:6px}.stat-label{font-size:12px;color:var(--muted)}.stat{font-size:27px;font-weight:850;margin:9px 0 3px}.sub{font-size:11px;color:var(--muted)}
-.hero{background:radial-gradient(circle at 88% 15%,#1d5960 0,transparent 32%),linear-gradient(120deg,#123b3b,#102330 68%);border:1px solid #2b6146;border-radius:22px;padding:27px;margin-bottom:17px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.hero h2{font-size:27px;margin:0 0 9px}.hero p{color:#bdd7c8;max-width:580px;line-height:1.55;margin:0 0 18px}.primary{background:var(--green);color:#062015}.secondary{background:#1b3c2d;color:#eafff1;border:1px solid #35664d}.ghost{background:transparent;color:#c5d9cc;border:1px solid var(--line)}
-.hero-art{font-size:68px;min-width:100px;text-align:center}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 13px}.section-head h3{margin:0;font-size:17px}
-.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.task{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.task .emoji{font-size:25px}.task h4{margin:12px 0 5px}.task p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}.reward{color:var(--green);font-weight:800;font-size:13px;margin:13px 0}
-.task button{width:100%}.pill{font-size:10px;color:#c1d8cb;border:1px solid var(--line);padding:5px 8px;border-radius:99px}
-.page{display:none}.page.active{display:block}.list{display:grid;gap:10px}.rowitem{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
-.rowitem p{margin:4px 0 0;color:var(--muted);font-size:12px}.amount{color:var(--green);font-weight:800}
-.notice{background:#172719;border:1px solid #52633b;color:#e8e8b5;padding:13px 15px;border-radius:13px;font-size:12px;line-height:1.5;margin-top:17px}
-input{background:#091a13;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;width:100%;margin:8px 0 13px}
-footer{color:#789486;font-size:11px;margin-top:35px}
-@media(max-width:850px){.sidebar{width:75px;padding:18px 9px}.logo{font-size:0;margin:5px;text-align:center}.logo:first-letter{font-size:24px}.tag,.nav small,.nav .txt{display:none}.nav button{text-align:center;font-size:18px;padding:12px 5px}.main{margin-left:75px;width:calc(100% - 75px);padding:20px 16px}.grid{grid-template-columns:repeat(2,1fr)}.tasks{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.sidebar{position:fixed;inset:auto 0 0 0;width:100%;height:66px;padding:6px 8px;background:#091923;border-right:0;border-top:1px solid var(--line);z-index:20}.logo,.tag,.nav small{display:none}.nav{display:flex;justify-content:space-around;gap:3px}.nav button{width:auto;flex:1;margin:0;padding:9px 3px;font-size:17px}.nav .txt{display:block;font-size:9px;margin-top:3px}.main{margin:0;width:100%;padding:18px 13px 88px}.hero{padding:20px}.hero h2{font-size:22px}.hero-art{font-size:45px;min-width:55px}.tasks{grid-template-columns:1fr}.top h1{font-size:21px}.grid{gap:9px}.card{padding:14px}.stat{font-size:22px}}
+:root{--bg:#07111f;--panel:#101e30;--panel2:#152840;--line:#263b55;--text:#f3f7fc;--muted:#9aacc1;--green:#5be0ad;--cyan:#6bc9f0;--gold:#f4c96b;--red:#ff8585}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#183b50 0,transparent 36%),var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:750}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#091625;border-right:1px solid var(--line);padding:24px 16px;z-index:10}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;margin:4px 8px 5px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--cyan));color:#05201b}.brand em{font-style:normal;color:var(--green)}.tag{color:var(--muted);font-size:10px;letter-spacing:1.3px;margin:8px 9px 28px}.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#b8c7d9;margin:4px 0;padding:12px}.nav button.active,.nav button:hover{background:#18324a;color:white}.nav .ico{width:22px;text-align:center;font-size:18px}.nav small{display:block;color:#70849b;font-size:10px;letter-spacing:1.2px;margin:24px 10px 8px}.main{margin-left:245px;padding:28px 34px 70px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.top h1{font-size:25px;margin:0}.top p{color:var(--muted);margin:5px 0 0}.top-actions{display:flex;align-items:center;gap:10px}.status{font-size:10px;letter-spacing:.7px;color:var(--green);border:1px solid #2b6a55;background:#103126;padding:8px 11px;border-radius:30px;font-weight:850}.btn-primary{background:var(--green);color:#062219}.btn-secondary{background:#1b3850;color:#eaf5ff;border:1px solid #31516e}.btn-quiet{background:transparent;border:1px solid var(--line);color:#c7d5e5}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px;border:1px solid #285b59;border-radius:23px;background:radial-gradient(circle at 85% 20%,#245b64,transparent 32%),linear-gradient(120deg,#123d3a,#10243a 70%);margin-bottom:18px}.hero h2{font-size:28px;margin:0 0 9px}.hero p{max-width:610px;color:#c4d9d7;line-height:1.55;margin:0 0 18px}.hero-art{font-size:65px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card,.task{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.label{font-size:12px;color:var(--muted)}.value{font-size:27px;font-weight:900;margin:8px 0 3px}.sub{font-size:11px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.section-head h3{font-size:17px;margin:0}.chip{font-size:10px;color:#b9d8d2;border:1px solid #31574f;padding:5px 9px;border-radius:30px}.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.task{padding:17px}.task-icon{font-size:27px}.task h3{font-size:16px;margin:12px 0 6px}.task p{color:var(--muted);font-size:12px;line-height:1.5;min-height:38px}.reward{color:var(--green);font-weight:850;font-size:13px;margin:13px 0}.task button{width:100%}.page{display:none}.page.active{display:block}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.item p{font-size:12px;color:var(--muted);margin:4px 0 0}.positive{color:var(--green);font-weight:850}.notice{background:#30291a;border:1px solid #64532e;color:#f1dfac;border-radius:13px;padding:13px 15px;font-size:12px;line-height:1.55;margin-top:17px}.muted-box{background:#0b1828;border:1px dashed #38516c;border-radius:13px;padding:15px;color:var(--muted);font-size:12px;line-height:1.5}.page-hero{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.page-hero h2{margin:0 0 5px}.page-hero p{margin:0;color:var(--muted);font-size:13px}.auth-overlay{display:none;position:fixed;inset:0;background:#020812df;z-index:50;place-items:center;padding:18px}.auth-card{width:min(100%,430px);box-shadow:0 25px 80px #0009}.auth-card h2{margin:4px 0 8px}.auth-card label{font-size:12px;color:#c4d1df}.auth-card input{width:100%;display:block;background:#091625;color:white;border:1px solid var(--line);border-radius:11px;padding:12px;margin:7px 0 13px}.auth-actions{display:flex;flex-wrap:wrap;gap:8px}.auth-message{min-height:18px;color:var(--gold);font-size:12px;margin-top:12px}.radio{width:auto!important;display:inline!important;margin:0 7px 0 0!important}.bottom-note{font-size:11px;color:#71869c;margin-top:35px}
+@media(max-width:900px){.sidebar{width:75px;padding:17px 8px}.brand{font-size:0;justify-content:center;margin:4px}.brand-mark{font-size:18px}.tag,.nav small,.nav .txt{display:none}.nav button{justify-content:center;padding:12px 4px}.main{margin-left:75px;padding:20px 16px 50px}.grid{grid-template-columns:repeat(2,1fr)}.tasks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sidebar{inset:auto 0 0;width:100%;height:67px;padding:5px 6px;background:#091625f5;border:0;border-top:1px solid var(--line)}.brand,.tag,.nav small{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{display:flex;flex:1;flex-direction:column;gap:2px;margin:0;padding:7px 2px;font-size:17px}.nav .txt{display:block;font-size:9px}.main{margin:0;padding:17px 12px 88px}.top{align-items:flex-start}.top h1{font-size:20px}.top p{font-size:11px}.status{display:none}.hero{padding:20px}.hero h2{font-size:22px}.hero-art{font-size:43px}.grid{gap:8px}.card{padding:13px}.value{font-size:22px}.tasks{grid-template-columns:1fr}.task p{min-height:0}.top-actions button{padding:9px 10px;font-size:12px}}
+
+/* PULSEPOINTS V6 VISUAL REDESIGN */
+:root{
+ --bg:#f4f5fb;--panel:#ffffff;--panel2:#f7f7ff;--line:#e5e7f0;
+ --text:#20233a;--muted:#737892;--green:#6957e8;--cyan:#3aa9d6;
+ --gold:#b7791f;--red:#d64545
+}
+body{background:linear-gradient(145deg,#f7f8ff 0%,#eef1fb 55%,#f8f4ff 100%);color:var(--text)}
+.sidebar{background:#fff;border-right:1px solid #e6e8f2;box-shadow:8px 0 28px #242b5010}
+.brand-mark{background:linear-gradient(135deg,#7565f2,#47b5d9);color:#fff;border-radius:13px}
+.brand em{color:#6957e8}
+.tag{color:#9296ad}
+.nav button{color:#737892;border-radius:13px}
+.nav button.active,.nav button:hover{background:#efedff;color:#5948d2}
+.nav .ico{color:#6957e8}
+.main{max-width:1600px}
+.top h1{font-size:27px;letter-spacing:-.6px}
+.top p{color:#8589a1}
+.status{color:#5d4bd3;border-color:#d9d3ff;background:#f0edff}
+.btn-primary{background:linear-gradient(135deg,#6e5ce9,#8978fa);color:#fff;box-shadow:0 7px 16px #6e5ce930}
+.btn-secondary{background:#eeedff;color:#5948d2;border:1px solid #dedaff}
+.btn-quiet{background:#fff;border:1px solid #e2e4ef;color:#646984}
+.hero{border:0;border-radius:25px;background:linear-gradient(115deg,#5142c8 0%,#7665ed 58%,#52a9d7 100%);box-shadow:0 18px 35px #5142c82a}
+.hero p{color:#e9e7ff}
+.hero h2{letter-spacing:-.7px}
+.card,.task{background:#fff;border:1px solid #e8eaf3;box-shadow:0 8px 24px #29345b0b;border-radius:20px}
+.card .label,.label{color:#8589a1}
+.value{color:#242743;letter-spacing:-.6px}
+.sub{color:#8589a1}
+.task{transition:transform .18s ease,box-shadow .18s ease}
+.task:hover{transform:translateY(-3px);box-shadow:0 15px 28px #29345b15}
+.task-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#f0eeff}
+.task h3{color:#282b46}
+.task p{color:#81869e}
+.reward{color:#6250db;background:#f3f1ff;display:inline-block;padding:7px 10px;border-radius:9px}
+.chip{color:#6250db;border-color:#dedaff;background:#f6f4ff}
+.item{background:#fff;border-color:#e8eaf3}
+.notice{background:#fff9e9;border-color:#f1dfad;color:#85631d}
+.muted-box{background:#fafaff;border-color:#d9dced;color:#8589a1}
+.auth-overlay{background:#242044a8;backdrop-filter:blur(7px)}
+.auth-card{background:#fff}
+.auth-card input{background:#fafaff;color:#20233a;border-color:#e0e3ef}
+.auth-card label{color:#666b85}
+.auth-message{color:#8a641b}
+.bottom-note{color:#969ab0}
+@media(max-width:560px){
+ .sidebar{background:#fff;box-shadow:0 -8px 24px #242b5010;border-top:1px solid #e6e8f2}
+ .nav button{color:#8589a1}
+ .nav button.active{background:#f0edff;color:#5948d2}
+ .hero{border-radius:21px}
+ .top h1{font-size:22px}
+}
+
 </style>
 </head>
 <body>
-<div id="accountPanel" style="display:none;position:fixed;inset:0;background:#02090dcc;z-index:50;place-items:center;padding:18px">
-  <div class="card" style="width:min(100%,420px);box-shadow:0 20px 70px #0009">
-    <div class="logo" style="margin:0 0 14px"><span class="logo-mark">P</span><span>Pulse<span>Points</span></span></div>
-    <h2 style="margin:0 0 8px">Your account</h2>
-    <p class="sub" style="line-height:1.6">Register or sign in with Supabase. Use an email you control. Never share your password or verification code.</p>
-    <label for="displayNameInput">Display name (for registration)</label>
-    <input id="displayNameInput" maxlength="40" autocomplete="nickname" placeholder="Display name">
-    <label for="emailInput">Email</label>
-    <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com">
-    <label for="passwordInput">Password</label>
-    <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Password">
-    <div style="display:flex;gap:9px;flex-wrap:wrap">
-      <button class="primary" onclick="registerUser()">Create account</button>
-      <button class="secondary" onclick="loginUser()">Sign in</button>
-      <button class="ghost" onclick="closeAccount()">Close</button>
-    </div>
-    <p id="authMessage" class="sub" aria-live="polite" style="margin-top:12px"></p>
-    <div class="notice">Demo points are not money and cannot be withdrawn. Do not use a password you use on other sites.</div>
-  </div>
-</div>
-<div class="app">
-<aside class="sidebar">
-  <div class="logo"><span class="logo-mark">R</span><span>Pulse<span>Points</span></span></div><div class="tag">GLOBAL REWARDS · INTERACTIVE DEMO</div>
-  <nav class="nav">
-    <button class="active" data-page="home">⌂ <span class="txt">Overview</span></button>
-    <button data-page="videos">▶ <span class="txt">Video tasks</span></button>
-    <button data-page="surveys">▤ <span class="txt">Surveys</span></button>
-    <button data-page="wallet">◈ <span class="txt">Points wallet</span></button>
-    <button data-page="referrals">♧ <span class="txt">Referrals</span></button>
-    <small>MANAGEMENT</small>
-    <button data-page="admin">⚙ <span class="txt">Demo admin</span></button>
-  </nav>
-</aside>
-<main class="main">
-  <div class="top"><div><h1 id="pageTitle">Welcome to PulsePoints</h1><p id="welcomeLine">Explore activities, track progress, and discover the PulsePoints concept.</p></div><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><span class="demo">● GLOBAL DEMO</span><button class="secondary" id="accountButton" onclick="toggleAccount()">Demo sign in</button></div></div>
-
-  <section id="home" class="page active">
-    <div class="hero"><div><h2>Small tasks. Clear progress. One simple place.</h2><p>Explore sample videos, surveys and digital activities. Track your demo points and see how a rewards platform could work.</p><button class="primary" onclick="showPage('videos')">Explore tasks →</button></div><div class="hero-art">🎬</div></div>
-    <div class="grid">
-      <div class="card"><div class="stat-label">Demo points balance</div><div class="stat" id="balanceHome">0 pts</div><div class="sub">Simulated points only</div></div>
-      <div class="card"><div class="stat-label">Tasks completed</div><div class="stat" id="completedHome">0</div><div class="sub">In this browser session</div></div>
-      <div class="card"><div class="stat-label">Available tasks</div><div class="stat">4</div><div class="sub">Sample activities</div></div>
-      <div class="card"><div class="stat-label">Cash value</div><div class="stat">—</div><div class="sub">No cash value in demo</div></div>
-    </div>
-    <div class="section-head"><h3>Featured activities</h3><span class="pill">Sample tasks</span></div>
-    <div class="tasks">
-      <div class="task"><div class="emoji">🎥</div><h4>Watch sponsor preview</h4><p>View a sample sponsored-content card.</p><div class="reward">+20 demo points</div><button class="secondary" onclick="completeTask('video1',20)">Try demo task</button></div>
-      <div class="task"><div class="emoji">📝</div><h4>Quick feedback survey</h4><p>Answer a sample product-feedback question.</p><div class="reward">+30 demo points</div><button class="secondary" onclick="showPage('surveys')">Open survey</button></div>
-      <div class="task"><div class="emoji">📱</div><h4>App experience checklist</h4><p>Explore a mock app-testing task.</p><div class="reward">+25 demo points</div><button class="secondary" onclick="completeTask('app1',25)">Try demo task</button></div>
-    </div>
-    <div class="notice"><b>Prototype notice:</b> This website is a demonstration only. Points are simulated and cannot be exchanged, withdrawn, or redeemed. No real ads are served and no sponsor activity is tracked.</div>
-  </section>
-
-  <section id="videos" class="page">
-    <div class="hero"><div><h2>Video activities</h2><p>Example sponsor-content placements. Real rewarded inventory must come from a provider that expressly permits the intended reward and traffic model.</p></div><div class="hero-art">▶️</div></div>
-    <div class="tasks">
-      <div class="task"><div class="emoji">🎬</div><h4>Brand introduction</h4><p>Sample preview task. No external ad is loaded.</p><div class="reward">+20 demo points</div><button class="primary" onclick="completeTask('video1',20)">Complete sample</button></div>
-      <div class="task"><div class="emoji">🌱</div><h4>Eco product story</h4><p>Sample content card for a future sponsor campaign.</p><div class="reward">+15 demo points</div><button class="primary" onclick="completeTask('video2',15)">Complete sample</button></div>
-    </div>
-  </section>
-
-  <section id="surveys" class="page">
-    <div class="hero"><div><h2>Sample surveys</h2><p>Try a mock feedback activity to test the completion and points flow.</p></div><div class="hero-art">📝</div></div>
-    <div class="card"><span class="pill">DEMO SURVEY · 1 QUESTION</span><h3>Which feature would you use most?</h3><p class="sub">This answer is not sent to a company or advertiser.</p>
-      <label><input type="radio" name="survey" value="Video tasks" style="width:auto;margin-right:8px"> Video tasks</label><br>
-      <label><input type="radio" name="survey" value="Surveys" style="width:auto;margin-right:8px"> Surveys</label><br>
-      <label><input type="radio" name="survey" value="App testing" style="width:auto;margin-right:8px"> App testing</label><br><br>
-      <button class="primary" onclick="submitSurvey()">Submit sample answer · +30 pts</button>
-    </div>
-  </section>
-
-  <section id="wallet" class="page">
-    <div class="hero"><div><h2>Your points wallet</h2><p>Review simulated points earned from sample tasks.</p></div><div class="hero-art">◈</div></div>
-    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <div class="card"><div class="stat-label">Available demo points</div><div class="stat" id="balanceWallet">0 pts</div><div class="sub">Not redeemable for cash</div></div>
-      <div class="card"><div class="stat-label">Cash withdrawal</div><div class="stat">Disabled</div><div class="sub">No payment integration</div></div>
-    </div>
-    <div class="section-head"><h3>Activity history</h3></div><div class="list" id="history"><div class="rowitem"><div>No activity yet<p>Complete a sample task to see it here.</p></div><span class="pill">—</span></div></div>
-    <div class="notice">A real cash-reward service needs verified sponsor revenue, provider approval, clear reward terms, fraud controls, privacy safeguards, and an appropriately authorized payout operator.</div>
-  </section>
-
-  <section id="referrals" class="page">
-    <div class="hero"><div><h2>Invite friends</h2><p>Referral feature preview. No real invitations or referral bonuses are issued in this demo.</p></div><div class="hero-art">♧</div></div>
-    <div class="card"><h3>Your demo referral code</h3><div class="stat">RH-DEMO-01</div><button class="secondary" onclick="navigator.clipboard?.writeText('RH-DEMO-01').then(()=>alert('Demo code copied'))">Copy demo code</button></div>
-  </section>
-
-  <section id="admin" class="page">
-    <div class="hero"><div><h2>Admin overview</h2><p>Local prototype metrics. These are not connected to a server or real users.</p></div><div class="hero-art">⚙️</div></div>
-    <div class="grid">
-      <div class="card"><div class="stat-label">Demo task completions</div><div class="stat" id="adminCompleted">0</div></div>
-      <div class="card"><div class="stat-label">Demo points issued</div><div class="stat" id="adminPoints">0</div></div>
-      <div class="card"><div class="stat-label">Real users</div><div class="stat">0</div></div>
-      <div class="card"><div class="stat-label">Real payouts</div><div class="stat">0</div></div>
-    </div>
-    <div class="section-head"><h3>Prototype controls</h3></div>
-    <div class="card"><p class="sub">Reset the local demo counters and task history on this device.</p><button class="ghost" onclick="resetDemo()">Reset demo data</button></div>
-    <div class="notice">This is not a secure administrator console. A production admin area must use server-side authentication, role permissions, audit logs, and protected data access.</div>
-  </section>
-  <footer>PulsePoints · Global rewards concept · Demo only · No real advertising, earnings, or payments.</footer>
-</main>
-</div>
+<div id="authOverlay" class="auth-overlay"><div class="card auth-card">
+ <div class="brand" style="margin:0 0 15px"><span class="brand-mark">P</span><span>Pulse<em>Points</em></span></div><h2>Your account</h2><p class="sub">Create an account or sign in. Never share your password or verification code.</p>
+ <label for="displayName">Display name (registration)</label><input id="displayName" maxlength="40" autocomplete="nickname" placeholder="Your name">
+ <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+ <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+ <div class="auth-actions"><button class="btn-primary" onclick="register()">Create account</button><button class="btn-secondary" onclick="login()">Sign in</button><button class="btn-quiet" onclick="closeAuth()">Close</button></div><div id="authMessage" class="auth-message" aria-live="polite"></div>
+ <div class="notice">This is a learning prototype. Demo tasks do not create real earnings or redeemable points.</div>
+</div></div>
+<div class="app"><aside class="sidebar"><div class="brand"><span class="brand-mark">P</span><span>Pulse<em>Points</em></span></div><div class="tag">TASKS · PROGRESS · WALLET</div><nav class="nav">
+<button class="active" data-page="home"><span class="ico">⌂</span><span class="txt">Overview</span></button><button data-page="videos"><span class="ico">▶</span><span class="txt">Video tasks</span></button><button data-page="surveys"><span class="ico">▤</span><span class="txt">Surveys</span></button><button data-page="daily"><span class="ico">☀</span><span class="txt">Daily challenges</span></button><button data-page="wallet"><span class="ico">◈</span><span class="txt">Wallet</span></button><button data-page="referrals"><span class="ico">♧</span><span class="txt">Referrals</span></button></nav></aside>
+<main class="main"><header class="top"><div><h1 id="pageTitle">Welcome to PulsePoints</h1><p id="welcomeLine">Small activities, clear progress, all in one place.</p></div><div class="top-actions"><span class="status">● LEARNING DEMO</span><button id="accountButton" class="btn-secondary" onclick="toggleAccount()">Sign in / Register</button></div></header>
+<section id="home" class="page active"><div class="hero"><div><h2>Make every task count.</h2><p>Explore sample videos, answer a practice survey and try daily challenges. Your wallet shows database points separately from local demo activity.</p><button class="btn-primary" onclick="showPage('daily')">Explore challenges →</button></div><div class="hero-art">⚡</div></div>
+<div class="grid"><div class="card"><div class="label">Database points balance</div><div class="value" id="homeBalance">—</div><div class="sub">Read from your Supabase profile</div></div><div class="card"><div class="label">Demo tasks tried</div><div class="value" id="homeCompleted">0</div><div class="sub">This browser session</div></div><div class="card"><div class="label">Available activities</div><div class="value">6</div><div class="sub">Sample activities</div></div><div class="card"><div class="label">Cash value</div><div class="value">—</div><div class="sub">No cash value in demo</div></div></div>
+<div class="section-head"><h3>Pick up where you left off</h3><span class="chip">TRY A DEMO</span></div><div class="tasks"><article class="task"><div class="task-icon">🎬</div><h3>Video preview</h3><p>Open a sample video-task description and test the interface.</p><div class="reward">Practice reward: 20 demo pts</div><button class="btn-secondary" onclick="showPage('videos')">View video tasks</button></article><article class="task"><div class="task-icon">📝</div><h3>Quick survey</h3><p>Answer a fictional product-feedback question.</p><div class="reward">Practice reward: 30 demo pts</div><button class="btn-secondary" onclick="showPage('surveys')">Open survey</button></article><article class="task"><div class="task-icon">🌞</div><h3>Daily check-in</h3><p>Try a daily challenge card. No real points are credited.</p><div class="reward">Practice reward: 10 demo pts</div><button class="btn-secondary" onclick="showPage('daily')">View challenge</button></article></div>
+<div class="notice">Demo activity is stored only in this page session. It does not change your Supabase points balance.</div></section>
+<section id="videos" class="page"><div class="page-hero"><div><h2>Video tasks</h2><p>Sample video activities for testing the interface.</p></div><div class="hero-art">🎥</div></div><div class="tasks"><article class="task"><div class="task-icon">📺</div><h3>Brand story preview</h3><p>Practice opening a sponsor-preview task. No advertiser is connected.</p><div class="reward">+20 demo pts</div><button class="btn-secondary" onclick="tryDemo('brand-video',20)">Try sample task</button></article><article class="task"><div class="task-icon">🎧</div><h3>Audio product teaser</h3><p>Review a fictional audio-product task description.</p><div class="reward">+15 demo pts</div><button class="btn-secondary" onclick="tryDemo('audio-video',15)">Try sample task</button></article></div><div class="notice">These are mock tasks, not paid advertisements. Do not click or interact with real ads expecting points.</div></section>
+<section id="surveys" class="page"><div class="page-hero"><div><h2>Surveys</h2><p>Practice survey flow with a fictional question.</p></div><div class="hero-art">📝</div></div><div class="card"><span class="chip">SAMPLE SURVEY · NOT SENT</span><h3>Which feature would you explore first?</h3><p class="sub">Your answer stays in this browser session and is not sent to a company.</p><label><input class="radio" type="radio" name="surveyChoice" value="Video tasks">Video tasks</label><br><label><input class="radio" type="radio" name="surveyChoice" value="Daily challenges">Daily challenges</label><br><label><input class="radio" type="radio" name="surveyChoice" value="Wallet">Wallet</label><br><br><button class="btn-primary" onclick="submitSurvey()">Submit sample answer</button><p id="surveyMessage" class="sub" aria-live="polite"></p></div></section>
+<section id="daily" class="page"><div class="page-hero"><div><h2>Daily challenges</h2><p>Small practice activities to explore the rewards experience.</p></div><div class="hero-art">🌞</div></div><div class="tasks"><article class="task"><div class="task-icon">👋</div><h3>Daily hello</h3><p>Open the app and try the daily check-in interaction.</p><div class="reward">+10 demo pts</div><button class="btn-secondary" onclick="tryDemo('daily-hello',10)">Complete demo</button></article><article class="task"><div class="task-icon">🧭</div><h3>Explore the hub</h3><p>Visit two sections and learn where the main features live.</p><div class="reward">+10 demo pts</div><button class="btn-secondary" onclick="tryDemo('explore-hub',10)">Complete demo</button></article><article class="task"><div class="task-icon">🔐</div><h3>Account safety check</h3><p>Review the reminder to keep your login credentials private.</p><div class="reward">+5 demo pts</div><button class="btn-secondary" onclick="tryDemo('safety-check',5)">Complete demo</button></article></div><div class="notice">Daily challenges are demonstration-only and reset when the page session ends.</div></section>
+<section id="wallet" class="page"><div class="page-hero"><div><h2>Your wallet</h2><p>Database balance and activity history from your signed-in account.</p></div><button class="btn-secondary" onclick="loadWallet()">Refresh</button></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><div class="label">Supabase points balance</div><div class="value" id="walletBalance">—</div><div class="sub">Read-only in this prototype</div></div><div class="card"><div class="label">Account status</div><div class="value" id="walletStatus" style="font-size:18px">Not signed in</div><div class="sub">Supabase authentication</div></div></div><div class="section-head"><h3>Points history</h3></div><div id="history" class="list"><div class="muted-box">Sign in to load your points history.</div></div><div id="walletMessage" class="sub" style="margin-top:10px" aria-live="polite"></div><div class="notice">This page only reads your balance and history. It cannot award, edit or withdraw points. Reward credits require a separate verified, server-side process.</div></section>
+<section id="referrals" class="page"><div class="page-hero"><div><h2>Referrals</h2><p>Preview of a future invitation feature.</p></div><div class="hero-art">♧</div></div><div class="card"><h3>Demo referral code</h3><div class="value">PP-DEMO-01</div><button class="btn-secondary" onclick="copyReferral()">Copy demo code</button><p class="sub" id="copyMessage">No real invitations or bonuses are issued.</p></div></section>
+<footer class="bottom-note">PulsePoints · Learning prototype · No real advertising, earnings or payments.</footer></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Add your Supabase Project URL and Publishable key below.
-// Never put a Secret key or service_role key in this public website.
-const SUPABASE_URL = 'https://iatjrkjnevvbllsjqxcr.supabase.co';
+/* ============================================================
+   PULSEPOINTS SUPABASE SETTINGS — EDIT ONLY THESE TWO LINES
+   Use your existing Project URL and Publishable key.
+   Never paste a secret key or service_role key into this file.
+   ============================================================ */
+const SUPABASE_URL = 'https://iatjrkjnevvbllsjqxcr.supabase.co/rest/v1/';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_R2plZa5Zp0A_pxU6YoPavg_NfihQ7ey';
-const supabaseReady = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_PUBLISHABLE_KEY.includes('PASTE_');
-const supabaseClient = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
-let currentUser = null;
-let points=0,completed=0,done=new Set(),history=[];
-function openAccount(){document.getElementById('authMessage').textContent=supabaseReady?'':'Add your Supabase URL and Publishable key in the code first.';document.getElementById('accountPanel').style.display='grid'}
-function closeAccount(){document.getElementById('accountPanel').style.display='none'}
-function authMessage(message){document.getElementById('authMessage').textContent=message}
-function updateAccountUI(){
-  const button=document.getElementById('accountButton');
-  const name=currentUser?.user_metadata?.display_name || currentUser?.email || '';
-  button.textContent=currentUser ? 'Sign out' : 'Sign in / Register';
-  document.getElementById('welcomeLine').textContent=currentUser ? 'Welcome, '+name+'. Your account is signed in.' : 'Explore activities, track progress, and discover the PulsePoints concept.';
-}
-async function registerUser(){
-  if(!supabaseReady){authMessage('Supabase setup is missing. Add the Project URL and Publishable key in the code.');return;}
-  const email=document.getElementById('emailInput').value.trim();
-  const password=document.getElementById('passwordInput').value;
-  const displayName=document.getElementById('displayNameInput').value.trim() || 'Member';
-  if(!email || password.length<8){authMessage('Enter a valid email and a password of at least 8 characters.');return;}
-  authMessage('Creating account…');
-  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:displayName}}});
-  if(error){authMessage(error.message);return;}
-  if(data.session){currentUser=data.user;updateAccountUI();closeAccount();}
-  else authMessage('Registration submitted. Check your email for the confirmation link, then sign in.');
-}
-async function loginUser(){
-  if(!supabaseReady){authMessage('Supabase setup is missing. Add the Project URL and Publishable key in the code.');return;}
-  const email=document.getElementById('emailInput').value.trim();
-  const password=document.getElementById('passwordInput').value;
-  if(!email || !password){authMessage('Enter your email and password.');return;}
-  authMessage('Signing in…');
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-  if(error){authMessage(error.message);return;}
-  currentUser=data.user;updateAccountUI();closeAccount();
-}
-async function toggleAccount(){
-  if(currentUser && supabaseClient){const {error}=await supabaseClient.auth.signOut();if(error){alert(error.message);return;}currentUser=null;updateAccountUI();}
-  else openAccount();
-}
-if(supabaseReady){
-  supabaseClient.auth.getSession().then(({data})=>{currentUser=data.session?.user || null;updateAccountUI();});
-  supabaseClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user || null;updateAccountUI();});
-}
-updateAccountUI();
-const titles={home:'Welcome to PulsePoints',videos:'Video activities',surveys:'Sample surveys',wallet:'Points wallet',referrals:'Referrals',admin:'Demo admin'};
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function completeTask(id,value){if(done.has(id)){alert('You already completed this demo task.');return}done.add(id);points+=value;completed++;history.unshift({name:id.startsWith('video')?'Sample video activity':'App experience checklist',value});update();alert('Demo task completed. '+value+' simulated points added. No cash has been earned.')}
-function submitSurvey(){if(done.has('survey1')){alert('Sample survey already completed.');return}if(!document.querySelector('input[name="survey"]:checked')){alert('Please select a sample answer first.');return}done.add('survey1');points+=30;completed++;history.unshift({name:'Sample feedback survey',value:30});update();alert('Sample answer recorded in this page only. 30 demo points added.')}
-function update(){['balanceHome','balanceWallet'].forEach(id=>document.getElementById(id).textContent=points.toLocaleString()+' pts');document.getElementById('completedHome').textContent=completed;document.getElementById('adminCompleted').textContent=completed;document.getElementById('adminPoints').textContent=points;document.getElementById('history').innerHTML=history.length?history.map(x=>`<div class="rowitem"><div>${x.name}<p>Demo task completed</p></div><span class="amount">+${x.value} pts</span></div>`).join(''):'<div class="rowitem"><div>No activity yet<p>Complete a sample task to see it here.</p></div><span class="pill">—</span></div>'}
-function resetDemo(){if(confirm('Reset all demo points and activity?')){points=0;completed=0;done.clear();history=[];update()}}
+/* ================= END SUPABASE SETTINGS ==================== */
+const ready = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_PUBLISHABLE_KEY.includes('PASTE_');
+const db = ready ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
+let user=null, demoDone=new Set(), demoCount=0;
+const titles={home:'Welcome to PulsePoints',videos:'Video tasks',surveys:'Surveys',daily:'Daily challenges',wallet:'Your wallet',referrals:'Referrals'};
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];if(id==='wallet')loadWallet();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>showPage(x.dataset.page)));
+function openAuth(){document.getElementById('authOverlay').style.display='grid';document.getElementById('authMessage').textContent=ready?'':'Supabase URL or Publishable key is missing in the settings section.'}function closeAuth(){document.getElementById('authOverlay').style.display='none'}function say(s){document.getElementById('authMessage').textContent=s}
+function refreshAccount(){const b=document.getElementById('accountButton');b.textContent=user?'Sign out':'Sign in / Register';document.getElementById('welcomeLine').textContent=user?'Signed in as '+(user.user_metadata?.display_name||user.email):'Small activities, clear progress, all in one place.';document.getElementById('walletStatus').textContent=user?'Signed in':'Not signed in';document.getElementById('homeBalance').textContent=user?'Loading…':'—';if(user)loadWallet();else{document.getElementById('walletBalance').textContent='—';document.getElementById('history').innerHTML='<div class="muted-box">Sign in to load your points history.</div>'}}
+async function register(){if(!ready){say('Add your Project URL and Publishable key first.');return}const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value,name=document.getElementById('displayName').value.trim()||'Member';if(!email||password.length<8){say('Enter a valid email and password with at least 8 characters.');return}say('Creating account…');const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){say(error.message);return}if(data.session){user=data.user;refreshAccount();closeAuth()}else say('Registration submitted. Check your email if confirmation is enabled, then sign in.')}
+async function login(){if(!ready){say('Add your Project URL and Publishable key first.');return}const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;if(!email||!password){say('Enter your email and password.');return}say('Signing in…');const {data,error}=await db.auth.signInWithPassword({email,password});if(error){say(error.message);return}user=data.user;refreshAccount();closeAuth()}
+async function toggleAccount(){if(user&&db){const {error}=await db.auth.signOut();if(error){alert(error.message);return}user=null;refreshAccount()}else openAuth()}
+async function loadWallet(){if(!db||!user){document.getElementById('walletBalance').textContent='—';document.getElementById('homeBalance').textContent='—';document.getElementById('history').innerHTML='<div class="muted-box">Sign in to load your points history.</div>';document.getElementById('walletMessage').textContent='Sign in with your account to view database points.';return}document.getElementById('walletMessage').textContent='Loading your account data…';const [p,h]=await Promise.all([db.from('profiles').select('points_balance').eq('id',user.id).maybeSingle(),db.from('points_history').select('points,activity,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(30)]);if(p.error){document.getElementById('walletMessage').textContent='Profile read error: '+p.error.message;return}const balance=p.data?.points_balance??0;document.getElementById('walletBalance').textContent=Number(balance).toLocaleString()+' pts';document.getElementById('homeBalance').textContent=Number(balance).toLocaleString()+' pts';if(h.error){document.getElementById('history').innerHTML='<div class="muted-box">History could not be loaded: '+escapeHtml(h.error.message)+'</div>'}else if(!h.data?.length){document.getElementById('history').innerHTML='<div class="muted-box">No database activity yet.</div>'}else{document.getElementById('history').innerHTML=h.data.map(x=>`<div class="item"><div><strong>${escapeHtml(x.activity||'Activity')}</strong><p>${new Date(x.created_at).toLocaleString()}</p></div><span class="positive">${Number(x.points)>0?'+':''}${Number(x.points)} pts</span></div>`).join('')}document.getElementById('walletMessage').textContent='Database information refreshed.'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tryDemo(id,points){if(demoDone.has(id)){alert('You already tried this sample activity in this session.');return}demoDone.add(id);demoCount++;document.getElementById('homeCompleted').textContent=demoCount;alert('Sample activity completed. '+points+' demo points shown for practice only. Your Supabase balance was not changed.')}
+function submitSurvey(){if(!document.querySelector('input[name="surveyChoice"]:checked')){document.getElementById('surveyMessage').textContent='Choose one sample answer first.';return}if(demoDone.has('sample-survey')){document.getElementById('surveyMessage').textContent='You already submitted this sample survey.';return}demoDone.add('sample-survey');demoCount++;document.getElementById('homeCompleted').textContent=demoCount;document.getElementById('surveyMessage').textContent='Sample answer recorded in this page session only. No database points were added.'}
+function copyReferral(){if(navigator.clipboard?.writeText){navigator.clipboard.writeText('PP-DEMO-01').then(()=>document.getElementById('copyMessage').textContent='Demo code copied.').catch(()=>document.getElementById('copyMessage').textContent='Copy is not available in this browser.')}else document.getElementById('copyMessage').textContent='Copy is not available in this browser.'}
+if(ready){db.auth.getSession().then(({data})=>{user=data.session?.user||null;refreshAccount()});db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;refreshAccount()})}else refreshAccount();
 </script>
 </body></html>
